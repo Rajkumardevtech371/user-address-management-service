@@ -27,7 +27,7 @@ It supports user creation, search, CSV import, and audit log tracking.
 
 ### Users
 
-#### 1. Search Users
+####  Search Users
 
 ```http
 GET http://localhost:8080/api/users
@@ -55,7 +55,7 @@ GET http://localhost:8080/api/users?username=raj123&active=true
 
 ---
 
-#### 2. Create User
+#### Create User
 
 ```http
 POST http://localhost:8080/api/users
@@ -96,9 +96,105 @@ Content-Type: application/json
 }
 ```
 
+
+### Update User
+
+```
+PUT /users/{id}
+```
+
+Body (JSON): same as `POST /users`
+
 ---
 
-#### 3. Import Users via CSV
+### Delete User
+
+```
+DELETE /users/{id}
+```
+
+
+
+
+
+
+
+## User Addresses (nested under user)
+
+### Add Address to User
+
+```
+POST /users/{userId}/addresses
+```
+
+Body (JSON):
+
+```json
+{
+  "line1": "123 Main Street",
+  "city": "Indore",
+  "state": "MP",
+  "country": "India",
+  "postalCode": "452001",
+  "primaryAddress": true
+}
+```
+
+---
+
+### Update Address of User
+
+```
+PUT /users/{userId}/addresses/{addressId}
+```
+
+---
+
+### Remove Address of User
+
+```
+DELETE /users/{userId}/addresses/{addressId}
+```
+
+---
+
+## Addresses (direct endpoints)
+
+### List Addresses of User
+
+```
+GET /addresses/user/{userId}
+```
+
+### Get Address by ID
+
+```
+GET /addresses/{addressId}
+```
+
+### Create Address for User
+
+```
+POST /addresses/user/{userId}
+```
+
+### Update Address
+
+```
+PUT /addresses/{addressId}
+```
+
+### Delete Address
+
+```
+DELETE /addresses/{addressId}
+```
+
+---
+
+---
+
+#### Import Users via CSV
 
 ```http
 POST http://localhost:8080/api/users/import
@@ -134,7 +230,7 @@ neha45,Neha Sharma,neha.sharma@example.com,true
 
 ### Audit Logs
 
-#### 4. Search Audit Logs
+#### Search Audit Logs
 
 ```http
 GET http://localhost:8080/api/audit
@@ -201,3 +297,5 @@ GET http://localhost:8080/api/audit?actor=system&action=USER_CREATE
 * **H2**
 
 ---
+
+
